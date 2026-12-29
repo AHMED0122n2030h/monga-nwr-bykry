@@ -15,8 +15,8 @@
 
 ## على سيرفر
 ```
-MONGA_DB_URL=https://monga-db.trexova-wabot.workers.dev/api/db/v1/mdb_e38fe04a5614fdd2cebbaa51d25bd3c4b7ea/nwr-bykry
+MONGA_DB_URL=https://monga-db.trexova-wabot.workers.dev/api/db/v1/mdb_6553f76f37ea5549bb4b00a709e8e3ab2afe/nwr-bykry
 ```
-ثم: `GET https://monga-db.trexova-wabot.workers.dev/api/db/v1/mdb_e38fe04a5614fdd2cebbaa51d25bd3c4b7ea/nwr-bykry/bakery_products`
+ثم: `GET https://monga-db.trexova-wabot.workers.dev/api/db/v1/mdb_6553f76f37ea5549bb4b00a709e8e3ab2afe/nwr-bykry/bakery_products`
 
 > اللينك فيه مفتاح قاعدتك — متشاركهوش مع حد مش من فريقك.
