@@ -1,6 +1,6 @@
-var LABELS = {"name":"الاسم","price":"السعر","unit":"الوحدة","description":"الوصف"};
-var ROLES = {"name":"name","price":"price","unit":"unit","description":"description"};
-var FIELDS = ["name","price","unit","description"];
+var LABELS = {"product_name":"المنتج","price":"السعر","unit":"وحدة البيع","description":"الوصف"};
+var ROLES = {"name":"product_name","price":"price","unit":"unit","description":"description"};
+var FIELDS = ["product_name","price","unit","description"];
 fetch(window.MONGA_DB_URL + "/" + window.MONGA_TABLE)
   .then(function (r) { return r.json(); })
   .then(function (d) {
