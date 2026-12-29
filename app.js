@@ -1,4 +1,4 @@
-var LABELS = {"name":"الاسم","price":"السعر","unit":"وحدة البيع","description":"الوصف"};
+var LABELS = {"name":"الاسم","price":"السعر","unit":"الوحدة","description":"الوصف"};
 var ROLES = {"name":"name","price":"price","unit":"unit","description":"description"};
 var FIELDS = ["name","price","unit","description"];
 fetch(window.MONGA_DB_URL + "/" + window.MONGA_TABLE)
