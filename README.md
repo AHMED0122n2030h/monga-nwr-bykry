@@ -1,6 +1,6 @@
 # مخبز حلويات النور
 
-اتبنى بـ **Monga DB** من طلبك: "موقع لمخبز حلويات النور: منتجات وأسعار ووحدة البيع"
+اتبنى بـ **Monga DB** من طلبك: "موقع مخبز حلويات النور: منتجات وأسعار ووحدة البيع"
 
 القالب: furn (قالب معتمد من راكون)
 
@@ -15,8 +15,8 @@
 
 ## على سيرفر
 ```
-MONGA_DB_URL=https://monga-db.trexova-wabot.workers.dev/api/db/v1/mdb_60223f78afcdf1dce1c8b075f890f30449d7/nwr-bykry
+MONGA_DB_URL=https://monga-db.trexova-wabot.workers.dev/api/db/v1/mdb_0d257412e66b9f0a201bbb36166bf6b4c022/nwr-bykry
 ```
-ثم: `GET https://monga-db.trexova-wabot.workers.dev/api/db/v1/mdb_60223f78afcdf1dce1c8b075f890f30449d7/nwr-bykry/bakery_products`
+ثم: `GET https://monga-db.trexova-wabot.workers.dev/api/db/v1/mdb_0d257412e66b9f0a201bbb36166bf6b4c022/nwr-bykry/products`
 
 > اللينك فيه مفتاح قاعدتك — متشاركهوش مع حد مش من فريقك.
