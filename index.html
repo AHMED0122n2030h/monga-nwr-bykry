@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مخبز حلويات النور</title>
+<meta name="description" content="كنبات وغرف نوم وكراسي وإضاءة في المنيا، بتركيب على العنوان.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --surface:#FFFFFF; --subtle:#F7F7F7; --ink:#2B2B2B; --muted:#767676; --line:#E7E7E7;
+  --accent:#6e9e22; --accent-shade:#405c14; --accent-tint:#f3f6ef;
+  --sale:#D64545; --ok:#3E8E41;
+  --container:1600px; --sp:64px; --sp-m:40px; --gap:16px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --shadow-1:0 1px 2px rgba(0,0,0,.06); --shadow-2:0 12px 32px rgba(0,0,0,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font-family:Almarai,system-ui,sans-serif;font-size:14px;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-family:Tajawal,system-ui,sans-serif;font-weight:700;line-height:1.3}
+h1{font-size:40px;line-height:1.2;font-weight:800}
+h2{font-size:28px}
+h3{font-size:18px;line-height:1.4}
+p{margin:0}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+.muted{color:var(--muted)}
+.micro{font-size:12px;font-weight:600}
+
+/* top bar */
+.topbar{background:var(--accent);color:#fff;font-size:12px;font-weight:600}
+.topbar .row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:40px}
+.topbar .side{display:flex;align-items:center;gap:16px}
+.topbar a{color:#fff;opacity:.92}
+.topbar a:hover{opacity:1}
+
+/* header */
+.head{background:#fff;border-bottom:1px solid var(--line)}
+.head .row{display:flex;align-items:center;gap:24px;height:80px}
+.logo{display:flex;align-items:center;gap:8px;font-family:Tajawal;font-weight:800;font-size:22px;margin-inline-end:auto}
+.logo img{height:32px;width:auto}
+.search{display:flex;align-items:center;width:480px;max-width:46vw;border:1px solid var(--line);border-radius:0;height:42px;background:#fff}
+.search select{border:0;border-inline-end:1px solid var(--line);height:100%;padding:0 10px;font:inherit;font-size:13px;color:var(--muted);background:#fff}
+.search input{flex:1;border:0;outline:0;padding:0 12px;font:inherit;font-size:13px;background:transparent}
+.search button{width:46px;height:100%;border:0;background:var(--accent);color:#fff;cursor:pointer;display:grid;place-items:center}
+.hicons{display:flex;align-items:center;gap:18px}
+.hicons a{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink)}
+.hicons a:hover{color:var(--accent)}
+.cart-count{background:var(--accent);color:#fff;border-radius:999px;min-width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px;font-weight:700;padding:0 4px}
+
+/* nav row */
+.navrow{border-bottom:1px solid var(--line);background:#fff}
+.navrow .row{display:flex;align-items:center;gap:0;height:48px}
+.cats-btn{display:flex;align-items:center;gap:8px;height:100%;padding:0 18px;background:var(--accent);color:#fff;font-weight:700;font-size:13px;border:0;cursor:pointer}
+.navrow nav{display:flex;gap:22px;padding-inline-start:24px}
+.navrow nav a{font-size:13px;font-weight:600;color:var(--ink);height:48px;display:flex;align-items:center;border-bottom:2px solid transparent}
+.navrow nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* hero split */
+.hero{padding:32px 0;border-bottom:1px solid var(--line)}
+.hero .grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.hero .media{background:var(--subtle);display:grid;place-items:center;padding:24px;min-height:420px}
+.hero .media img{max-height:420px;object-fit:contain}
+.hero .eyebrow{font-size:12px;font-weight:700;color:var(--accent)}
+.hero h1{margin:8px 0 12px}
+.hero .lead{font-size:15px;color:var(--muted);margin-bottom:18px;max-width:44ch}
+.swatches{display:flex;gap:8px;margin-bottom:18px}
+.swatches span{width:26px;height:26px;border:1px solid var(--line);cursor:pointer}
+.swatches span.on{outline:2px solid var(--accent);outline-offset:2px}
+.hero .price{font-size:24px;font-weight:700;color:var(--accent);font-family:Tajawal;margin-bottom:16px}
+.hero .price s{font-size:15px;color:var(--muted);margin-inline-start:8px;font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border:0;border-radius:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:background .2s ease-out}
+.btn:hover{background:var(--accent-shade)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink);background:#fff}
+.dots{display:flex;gap:6px;margin-top:18px}
+.dots button{width:8px;height:8px;border:0;background:#D8D8D8;cursor:pointer;padding:0}
+.dots button.on{background:var(--accent);width:20px}
+
+/* categories */
+.cats{padding:32px 0}
+.cats .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--gap)}
+.cat{background:var(--subtle);text-align:center;padding:14px 10px;transition:box-shadow .2s ease-out}
+.cat:hover{box-shadow:var(--shadow-1)}
+.cat img{width:100%;height:96px;object-fit:cover;margin-bottom:10px}
+.cat b{display:block;font-size:13px}
+.cat span{font-size:12px;color:var(--muted)}
+
+/* products */
+.prods{padding:8px 0 var(--sp)}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.tabs button{background:none;border:0;padding:12px 0;font:inherit;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.p-card{border:1px solid var(--line);background:#fff;position:relative;transition:box-shadow .2s ease-out}
+.p-card:hover{box-shadow:var(--shadow-2)}
+.p-media{position:relative;background:var(--subtle);aspect-ratio:1/1;overflow:hidden}
+.p-media img{width:100%;height:100%;object-fit:cover;transition:transform .2s ease-out}
+.p-card:hover .p-media img{transform:scale(1.03)}
+.badge{position:absolute;top:10px;inset-inline-end:10px;font-size:11px;font-weight:700;color:#fff;padding:3px 8px;background:var(--ok)}
+.b-sale{background:var(--sale)}
+.b-out{background:#8A8A8A}
+.p-actions{position:absolute;inset-inline:0;bottom:0;display:flex;gap:6px;padding:8px;transform:translateY(110%);transition:transform .25s ease-out}
+.p-card:hover .p-actions{transform:none}
+.p-actions button{flex:1;height:34px;border:0;background:#fff;color:var(--ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-1)}
+.p-actions button:last-child{background:var(--accent);color:#fff}
+.p-body{padding:12px}
+.p-cat{font-size:12px;color:var(--muted)}
+.p-name{font-size:15px;font-weight:600;font-family:Almarai;margin:4px 0}
+.p-rate{display:flex;align-items:center;gap:4px;color:#E8A33D;margin-bottom:6px}
+.p-rate span{color:var(--muted);font-size:11px;margin-inline-start:4px}
+.p-price{font-size:16px;font-weight:700;color:var(--accent);font-family:Tajawal}
+.p-price s{color:var(--muted);font-weight:400;font-size:13px;margin-inline-end:6px}
+
+/* banner */
+.banner{padding:0 0 var(--sp)}
+.banner .grid{display:grid;grid-template-columns:2fr 1fr;gap:var(--gap);align-items:start}
+.banner .big{background:var(--subtle);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px;min-height:220px}
+.banner .side-card{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:12px;background:#fff}
+.banner .side-card img{width:132px;height:132px;object-fit:cover;flex:none}
+.banner .side-card .p-media{background:none;aspect-ratio:auto}
+.banner .big img{width:46%;height:100%;object-fit:cover}
+.banner h2{margin-bottom:8px}
+.banner p{color:var(--muted);margin-bottom:14px;max-width:34ch}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:#fff}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px;padding:40px 0}
+footer h4{margin:0 0 12px;font-size:13px;font-family:Tajawal;font-weight:700}
+footer a,footer p{font-size:13px;color:var(--muted);line-height:2}
+footer a:hover{color:var(--accent)}
+.news{display:flex;gap:8px;margin-top:10px}
+.news input{flex:1;height:40px;border:1px solid var(--line);padding:0 12px;font:inherit;font-size:13px}
+.fbot{border-top:1px solid var(--line);padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+
+@media (max-width:1024px){
+  .grid4{grid-template-columns:repeat(3,1fr)}
+  .cats .grid{grid-template-columns:repeat(3,1fr)}
+  .hero .grid{grid-template-columns:1fr}
+  .banner .grid{grid-template-columns:1fr}
+  .search{display:none}
+}
+@media (max-width:768px){
+  :root{--sp:var(--sp-m)}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .cats .grid{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:30px}
+  .navrow nav{display:none}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .topbar .side a:not(.ship){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+.cart-scrim{position:fixed;inset:0;background:rgba(20,20,18,.42);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.cart-scrim.on{opacity:1;pointer-events:auto}
+.cart-drawer{position:fixed;top:0;left:0;bottom:0;width:min(400px,92vw);background:#fff;z-index:61;display:flex;flex-direction:column;
+  transform:translateX(-102%);transition:transform .24s ease;box-shadow:0 0 40px rgba(0,0,0,.18)}
+.cart-drawer.on{transform:translateX(0)}
+.cart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line,#e6e6e2)}
+.cart-head h3{margin:0;font-size:15px;font-weight:800;color:var(--ink,#161616)}
+.cart-head .x{border:1px solid var(--line,#e6e6e2);background:#fff;width:30px;height:30px;line-height:1;font-size:16px;cursor:pointer;color:var(--ink,#161616)}
+.cart-list{flex:1;overflow:auto;padding:6px 0}
+.cart-line{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:start;padding:12px 16px;border-bottom:1px solid var(--line,#f0f0ec)}
+.cart-line img{width:56px;height:56px;object-fit:cover;background:#f4f4f1;display:block}
+.cart-line .nm{font-size:13px;font-weight:700;color:var(--ink,#161616);margin:0 0 2px}
+.cart-line .ct{font-size:11px;color:var(--muted,#7b7b76);margin:0 0 6px}
+.cart-line .pr{font-size:12px;font-weight:800;color:var(--accent,#6E9E22)}
+.cart-line .q{display:inline-flex;align-items:center;border:1px solid var(--line,#e0e0da);margin-top:6px}
+.cart-line .q button{width:24px;height:24px;border:0;background:#fff;cursor:pointer;font-size:13px;color:var(--ink,#161616)}
+.cart-line .q span{min-width:26px;text-align:center;font-size:12px;font-weight:700}
+.cart-line .rm{background:none;border:0;color:#a33;font-size:11px;cursor:pointer;padding:0;text-decoration:underline}
+.cart-line .ln-total{font-size:12px;font-weight:800;color:var(--ink,#161616);white-space:nowrap}
+.cart-empty{padding:34px 16px;text-align:center;color:var(--muted,#7b7b76);font-size:13px;line-height:1.7}
+.cart-foot{border-top:1px solid var(--line,#e6e6e2);padding:14px 16px;background:#fafaf7}
+.cart-sum{display:flex;justify-content:space-between;font-size:13px;color:var(--muted,#7b7b76);margin-bottom:6px}
+.cart-sum.tot{font-size:15px;font-weight:800;color:var(--ink,#161616);margin:8px 0 12px}
+.cart-foot .btn{width:100%;height:44px}
+.cart-note{font-size:11px;color:var(--muted,#8a8a84);margin:8px 0 0;text-align:center}
+</style>
+<style id="monga-trim">section.cats,section.prods,section.banner,section.works,section.posts,section.mocks,section.feat,section.how,section.split,section.price,section.quotes,section.trust,section.soft,section.services,section.manifesto,section.blk,section.closing{display:none!important}.hero .media,.hero .mock,.hero img,.hero .swatches{display:none!important}#monga-data{display:block!important}</style></head>
+<body>
+
+<div class="topbar"><div class="wrap row">
+  <div class="ship">شحن مجاني للطلبات فوق 1500 ج · التركيب على العنوان</div>
+  <div class="side">
+    <a href="tel:01005551234" dir="ltr">0100 555 1234</a>
+    <a href="#footer">تتبع طلبك</a>
+  </div>
+</div></div>
+
+<div class="head"><div class="wrap row">
+  <a class="logo" href="#top">معرض النيل للأثاث</a>
+  <form class="search" onsubmit="return false">
+    <select aria-label="القسم"><option>كنبات</option><option>غرف نوم</option><option>كراسي</option><option>طاولات</option><option>إضاءة</option><option>ديكور</option></select>
+    <input placeholder="ابحث عن منتج…" aria-label="بحث">
+    <button type="submit" aria-label="بحث"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+  </form>
+  <div class="hicons">
+    <a href="#footer">الحساب</a>
+    <a href="#prods">المفضلة</a>
+    <a href="#prods" data-cart-open>السلة <span class="cart-count" id="cart-n">0</span></a>
+  </div>
+</div></div>
+
+<div class="navrow"><div class="wrap row">
+  <button class="cats-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg> تصفح الأقسام</button>
+  <nav><a href="#top">الرئيسية</a><a href="#prods">الكنبات</a><a href="#prods">غرف النوم</a><a href="#prods">الكراسي</a><a href="#prods">عروض</a></nav>
+</div></div>
+
+<section class="hero" id="top"><div class="wrap grid">
+  <div class="media"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1400&amp;q=75&amp;auto=format&amp;fit=crop" alt="كنبة ٣ مقاعد قماش أخضر"></div>
+  <div>
+    <div class="eyebrow">الأكثر مبيعًا</div>
+    <h1>مخبز حلويات النور</h1>
+    <p class="lead">أفضل حلويات في المدينة</p>
+    <div class="swatches"><span class="on" style="background:#3C6B57"></span><span class="" style="background:#8A8A8A"></span><span class="" style="background:#B4553A"></span><span class="" style="background:#2B2B2B"></span></div>
+    <div class="price">12,500 ج<s>14,900 ج</s></div>
+    <button class="btn" type="button" id="hero-add" data-add="hero" data-name="كنبة ٣ مقاعد قماش أخضر" data-price="12,500 ج" data-img="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1400&amp;q=75&amp;auto=format&amp;fit=crop" data-cat="">أضف للسلة</button>
+    <div class="dots"><button class="on" aria-label="شريحة 1"></button><button class="" aria-label="شريحة 2"></button><button class="" aria-label="شريحة 3"></button></div>
+  </div>
+</div></section>
+
+<section class="cats"><div class="wrap grid">
+  <a class="cat" href="#prods"><img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=500&amp;q=75&amp;auto=format&amp;fit=crop" alt="كنبات" loading="lazy"><b>كنبات</b><span></span></a><a class="cat" href="#prods"><img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=500&amp;q=75&amp;auto=format&amp;fit=crop" alt="غرف نوم" loading="lazy"><b>غرف نوم</b><span></span></a><a class="cat" href="#prods"><img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500&amp;q=75&amp;auto=format&amp;fit=crop" alt="كراسي" loading="lazy"><b>كراسي</b><span></span></a><a class="cat" href="#prods"><img src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=500&amp;q=75&amp;auto=format&amp;fit=crop" alt="طاولات" loading="lazy"><b>طاولات</b><span></span></a><a class="cat" href="#prods"><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=500&amp;q=75&amp;auto=format&amp;fit=crop" alt="إضاءة" loading="lazy"><b>إضاءة</b><span></span></a><a class="cat" href="#prods"><img src="https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?w=500&amp;q=75&amp;auto=format&amp;fit=crop" alt="ديكور" loading="lazy"><b>ديكور</b><span></span></a>
+</div></section>
+
+<section class="prods" id="prods"><div class="wrap">
+  <div class="tabs"><button type="button" class="on">الأكثر مبيعًا</button><button type="button" class="">وصل حديثًا</button><button type="button" class="">عروض</button></div>
+  <div class="grid4"><article class="p-card" data-i="0">
+      <div class="p-media">
+        <span class="badge b-sale">خصم</span>
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&amp;q=75&amp;auto=format&amp;fit=crop" alt="كنبة ٣ مقاعد قماش أخضر" loading="lazy">
+        <div class="p-actions"><button type="button" data-quick="0">نظرة سريعة</button><button type="button" data-add="0" data-name="كنبة ٣ مقاعد قماش أخضر" data-price="12,500 ج" data-img="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&amp;q=75&amp;auto=format&amp;fit=crop" data-cat="كنبات">أضف للسلة</button></div>
+      </div>
+      <div class="p-body">
+        <div class="p-cat">كنبات</div>
+        <h3 class="p-name">كنبة ٣ مقاعد قماش أخضر</h3>
+        <div class="p-rate"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><span></span></div>
+        <div class="p-price"><s>14,900 ج</s><b>12,500 ج</b></div>
+      </div>
+    </article><article class="p-card" data-i="1">
+      <div class="p-media">
+        
+        <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&amp;q=75&amp;auto=format&amp;fit=crop" alt="كنبة ٣ مقاعد كلاسيك رمادي" loading="lazy">
+        <div class="p-actions"><button type="button" data-quick="1">نظرة سريعة</button><button type="button" data-add="1" data-name="كنبة ٣ مقاعد كلاسيك رمادي" data-price="15,900 ج" data-img="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&amp;q=75&amp;auto=format&amp;fit=crop" data-cat="كنبات">أضف للسلة</button></div>
+      </div>
+      <div class="p-body">
+        <div class="p-cat">كنبات</div>
+        <h3 class="p-name">كنبة ٣ مقاعد كلاسيك رمادي</h3>
+        <div class="p-rate"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><span></span></div>
+        <div class="p-price"><b>15,900 ج</b></div>
+      </div>
+    </article><article class="p-card" data-i="2">
+      <div class="p-media">
+        <span class="badge b-sale">خصم</span>
+        <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=800&amp;q=75&amp;auto=format&amp;fit=crop" alt="كنبة قماش لون طوبي" loading="lazy">
+        <div class="p-actions"><button type="button" data-quick="2">نظرة سريعة</button><button type="button" data-add="2" data-name="كنبة قماش لون طوبي" data-price="13,200 ج" data-img="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=800&amp;q=75&amp;auto=format&amp;fit=crop" data-cat="كنبات">أضف للسلة</button></div>
+      </div>
+      <div class="p-body">
+        <div class="p-cat">كنبات</div>
+        <h3 class="p-name">كنبة قماش لون طوبي</h3>
+        <div class="p-rate"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><span></span></div>
+        <div class="p-price"><s>15,000 ج</s><b>13,200 ج</b></div>
+      </div>
+    </article><article class="p-card" data-i="3">
+      <div class="p-media">
+        <span class="badge b-new">جديد</span>
+        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&amp;q=75&amp;auto=format&amp;fit=crop" alt="غرفة نوم كاملة خشب" loading="lazy">
+        <div class="p-actions"><button type="button" data-quick="3">نظرة سريعة</button><button type="button" data-add="3" data-name="غرفة نوم كاملة خشب" data-price="34,000 ج" data-img="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&amp;q=75&amp;auto=format&amp;fit=crop" data-cat="غرف نوم">أضف للسلة</button></div>
+      </div>
+      <div class="p-body">
+        <div class="p-cat">غرف نوم</div>
+        <h3 class="p-name">غرفة نوم كاملة خشب</h3>
+        <div class="p-rate"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><span></span></div>
+        <div class="p-price"><b>34,000 ج</b></div>
+      </div>
+    </article><article class="p-card" data-i="4">
+      <div class="p-media">
+        
+        <img src="https://images.unsplash.com/photo-1550226891-ef816aed4a98?w=800&amp;q=75&amp;auto=format&amp;fit=crop" alt="فوتيل جلد أصفر" loading="lazy">
+        <div class="p-actions"><button type="button" data-quick="4">نظرة سريعة</button><button type="button" data-add="4" data-name="فوتيل جلد أصفر" data-price="6,400 ج" data-img="https://images.unsplash.com/photo-1550226891-ef816aed4a98?w=800&amp;q=75&amp;auto=format&amp;fit=crop" data-cat="كراسي">أضف للسلة</button></div>
+      </div>
+      <div class="p-body">
+        <div class="p-cat">كراسي</div>
+        <h3 class="p-name">فوتيل جلد أصفر</h3>
+        <div class="p-rate"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><span></span></div>
+        <div class="p-price"><b>6,400 ج</b></div>
+      </div>
+    </article><article class="p-card" data-i="5">
+      <div class="p-media">
+        
+        <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=800&amp;q=75&amp;auto=format&amp;fit=crop" alt="كرسي سفرة أسود خشب" loading="lazy">
+        <div class="p-actions"><button type="button" data-quick="5">نظرة سريعة</button><button type="button" data-add="5" data-name="كرسي سفرة أسود خشب" data-price="1,850 ج" data-img="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=800&amp;q=75&amp;auto=format&amp;fit=crop" data-cat="كراسي">أضف للسلة</button></div>
+      </div>
+      <div class="p-body">
+        <div class="p-cat">كراسي</div>
+        <h3 class="p-name">كرسي سفرة أسود خشب</h3>
+        <div class="p-rate"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><span></span></div>
+        <div class="p-price"><b>1,850 ج</b></div>
+      </div>
+    </article><article class="p-card" data-i="6">
+      <div class="p-media">
+        
+        <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=800&amp;q=75&amp;auto=format&amp;fit=crop" alt="كرسي بار خشب" loading="lazy">
+        <div class="p-actions"><button type="button" data-quick="6">نظرة سريعة</button><button type="button" data-add="6" data-name="كرسي بار خشب" data-price="2,300 ج" data-img="https://images.unsplash.com/photo-1503602642458-232111445657?w=800&amp;q=75&amp;auto=format&amp;fit=crop" data-cat="كراسي">أضف للسلة</button></div>
+      </div>
+      <div class="p-body">
+        <div class="p-cat">كراسي</div>
+        <h3 class="p-name">كرسي بار خشب</h3>
+        <div class="p-rate"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><span></span></div>
+        <div class="p-price"><b>2,300 ج</b></div>
+      </div>
+    </article><article class="p-card" data-i="7">
+      <div class="p-media">
+        <span class="badge b-out">نفد</span>
+        <img src="https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?w=800&amp;q=75&amp;auto=format&amp;fit=crop" alt="وحدة رفوف حائط" loading="lazy">
+        <div class="p-actions"><button type="button" data-quick="7">نظرة سريعة</button><button type="button" data-add="7" data-name="وحدة رفوف حائط" data-price="3,900 ج" data-img="https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?w=800&amp;q=75&amp;auto=format&amp;fit=crop" data-cat="ديكور">أضف للسلة</button></div>
+      </div>
+      <div class="p-body">
+        <div class="p-cat">ديكور</div>
+        <h3 class="p-name">وحدة رفوف حائط</h3>
+        <div class="p-rate"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.9 6 6.1.9-4.4 4.3 1 6-5.6-3-5.6 3 1-6L3 9.9 9.1 9z"/></svg><span></span></div>
+        <div class="p-price"><b>3,900 ج</b></div>
+      </div>
+    </article></div>
+</div></section>
+
+<section class="banner"><div class="wrap grid">
+  <div class="big">
+    <div><h2>تشكيلة غرف النوم وصلت المعرض</h2><p>غرفة نوم كاملة خشب، متوفرة للمعاينة في فرع كورنيش النيل.</p><button class="btn" type="button">شوف التشكيلة</button></div>
+    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1000&amp;q=75&amp;auto=format&amp;fit=crop" alt="تشكيلة غرف النوم وصلت المعرض" loading="lazy">
+  </div>
+  <article class="side-card">
+    <div class="p-media"><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=700&amp;q=75&amp;auto=format&amp;fit=crop" alt="لمبة معلقة" loading="lazy"></div>
+    <div class="p-body" style="padding:0"><div class="p-cat">إضاءة</div><h3 class="p-name">لمبة معلقة</h3><div class="p-price"><b>1,250 ج</b></div><button class="btn" type="button" data-add="side" data-name="لمبة معلقة" data-price="1,250 ج" data-img="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=700&amp;q=75&amp;auto=format&amp;fit=crop" data-cat="إضاءة" style="height:34px;font-size:12px;margin-top:8px">أضف للسلة</button></div>
+  </article>
+</div></section>
+
+<section id="monga-data" style="padding:var(--sp,56px) 0;background:var(--subtle,#f7f9fc)"><div style="max-width:var(--container,1200px);margin:0 auto;padding:0 20px"><h2 style="font-size:clamp(20px,2.4vw,30px);margin:0 0 6px">bakery_products</h2><p style="color:var(--muted,#767676);margin:0 0 22px;font-size:14px">مخبزنا يقدم ألذ الحلويات الطازجة مع خدمة توصيل سريعة</p><div id="monga-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--gap,16px)"><p style="color:var(--muted,#767676);font-size:13px">بيحمّل البيانات…</p></div></div></section><script src="config.js"></script><script src="app.js"></script><footer id="footer"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <h4>معرض النيل للأثاث</h4>
+      <p>معرض أثاث في المنيا: كنبات، غرف نوم، كراسي، رفوف وإضاءة، مع التركيب على العنوان.</p>
+      <p>طريق كورنيش النيل، المنيا</p>
+      <p><a href="tel:01005551234" dir="ltr">0100 555 1234</a></p>
+    </div>
+    <div><h4>روابط</h4><a href="#top" style="display:block">الرئيسية</a><a href="#prods" style="display:block">الكنبات</a><a href="#prods" style="display:block">غرف النوم</a><a href="#prods" style="display:block">الكراسي</a><a href="#prods" style="display:block">عروض</a></div>
+    <div><h4>أقسام</h4><a href="#prods" style="display:block">كنبات</a><a href="#prods" style="display:block">غرف نوم</a><a href="#prods" style="display:block">كراسي</a><a href="#prods" style="display:block">طاولات</a><a href="#prods" style="display:block">إضاءة</a><a href="#prods" style="display:block">ديكور</a></div>
+    <div><h4>النشرة</h4><p>اكتب بريدك ونبعتلك الجديد أول ما يوصل.</p>
+      <form class="news" onsubmit="return false"><input placeholder="بريدك" aria-label="بريدك"><button class="btn" type="submit">اشترك</button></form>
+    </div>
+  </div>
+  <div class="fbot"><span>© 2026 معرض النيل للأثاث. كل الحقوق محفوظة.</span><span>فيزا · ماستركارد · كاش عند الاستلام</span></div>
+</div></footer>
+
+
+<div class="cart-scrim" id="cart-scrim"></div>
+<aside class="cart-drawer" id="cart-drawer" aria-label="سلة المشتريات" aria-hidden="true">
+  <div class="cart-head">
+    <h3>سلة المشتريات <span id="cart-head-n" style="color:var(--muted,#7b7b76);font-weight:500">(0)</span></h3>
+    <button class="x" type="button" id="cart-close" aria-label="إغلاق">×</button>
+  </div>
+  <div class="cart-list" id="cart-list"></div>
+  <div class="cart-foot">
+    <div class="cart-sum"><span>عدد القطع</span><span id="cart-count">0</span></div>
+    <div class="cart-sum tot"><span>الإجمالي</span><span id="cart-total">0</span></div>
+    <button class="btn" type="button" id="cart-checkout">إتمام الشراء</button>
+    <p class="cart-note" id="cart-note">الشحن والتركيب بيتحددوا في صفحة الإتمام.</p>
+  </div>
+</aside>
+<script>
+
+(function(){
+  var KEY = "racoon-cart-v1";
+  var drawer = document.getElementById("cart-drawer");
+  if (!drawer) return;
+  var scrim = document.getElementById("cart-scrim");
+  var list = document.getElementById("cart-list");
+  var badge = document.getElementById("cart-n");
+  var headN = document.getElementById("cart-head-n");
+  var cntEl = document.getElementById("cart-count");
+  var totEl = document.getElementById("cart-total");
+
+  function read(){ try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e){ return []; } }
+  function write(items){ try { localStorage.setItem(KEY, JSON.stringify(items)); } catch(e){} }
+
+  function money(v){ return Math.round(v).toLocaleString("en-US") + " " + (window.__cur || "ج.م"); }
+  function priceOf(s){
+    var digits = String(s || "").replace(/[^0-9.]/g, "");
+    return digits ? parseFloat(digits) : 0;
+  }
+
+  function render(){
+    var items = read();
+    var count = items.reduce(function(a, i){ return a + i.qty; }, 0);
+    var total = items.reduce(function(a, i){ return a + i.qty * i.price; }, 0);
+    if (badge) badge.textContent = String(count);
+    if (headN) headN.textContent = "(" + count + ")";
+    if (cntEl) cntEl.textContent = String(count);
+    if (totEl) totEl.textContent = money(total);
+    if (!items.length){
+      list.innerHTML = '<div class="cart-empty">السلة فاضية.<br>اختار منتج واضغط «أضف للسلة».</div>';
+      return;
+    }
+    list.innerHTML = items.map(function(it, idx){
+      return '<div class="cart-line">' +
+        (it.img ? '<img src="' + it.img + '" alt="">' : '<div style="width:56px;height:56px;background:#f4f4f1"></div>') +
+        '<div><p class="nm">' + it.name + '</p>' +
+        (it.cat ? '<p class="ct">' + it.cat + '</p>' : '') +
+        '<p class="pr">' + money(it.price) + '</p>' +
+        '<span class="q"><button type="button" data-d="-1" data-i="' + idx + '">−</button><span>' + it.qty + '</span><button type="button" data-d="1" data-i="' + idx + '">+</button></span></div>' +
+        '<div style="text-align:left"><div class="ln-total">' + money(it.price * it.qty) + '</div>' +
+        '<button class="rm" type="button" data-rm="' + idx + '">احذف</button></div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function open(){
+    render();
+    drawer.classList.add("on"); scrim.classList.add("on");
+    drawer.setAttribute("aria-hidden", "false");
+    document.getElementById("cart-close").focus();
+  }
+  function close(){
+    drawer.classList.remove("on"); scrim.classList.remove("on");
+    drawer.setAttribute("aria-hidden", "true");
+  }
+
+  function add(btn){
+    var items = read();
+    var name = btn.getAttribute("data-name") || "منتج";
+    var price = priceOf(btn.getAttribute("data-price"));
+    var key = name + "|" + price;
+    var found = items.filter(function(i){ return i.key === key; })[0];
+    if (found) found.qty += 1;
+    else items.push({ key: key, name: name, price: price, img: btn.getAttribute("data-img") || "", cat: btn.getAttribute("data-cat") || "", qty: 1 });
+    write(items);
+    render();
+    if (badge) badge.animate([{transform:"scale(1)"},{transform:"scale(1.25)"},{transform:"scale(1)"}], {duration:200});
+    open();
+  }
+
+  [].slice.call(document.querySelectorAll("[data-add]")).forEach(function(b){
+    b.addEventListener("click", function(e){ e.preventDefault(); add(b); });
+  });
+  var openers = [].slice.call(document.querySelectorAll("[data-cart-open]"));
+  openers.forEach(function(o){ o.addEventListener("click", function(e){ e.preventDefault(); open(); }); });
+  document.getElementById("cart-close").addEventListener("click", close);
+  scrim.addEventListener("click", close);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
+
+  list.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.hasAttribute("data-rm")){
+      var items = read(); items.splice(parseInt(t.getAttribute("data-rm"), 10), 1); write(items); render(); return;
+    }
+    if (t.hasAttribute("data-d")){
+      var d = parseInt(t.getAttribute("data-d"), 10), i = parseInt(t.getAttribute("data-i"), 10);
+      var its = read(); its[i].qty += d;
+      if (its[i].qty < 1) its.splice(i, 1);
+      write(its); render();
+    }
+  });
+
+  document.getElementById("cart-checkout").addEventListener("click", function(){
+    if (!read().length) return;
+    location.href = "checkout.html";
+  });
+
+  render();
+})();
+
+(function(){
+  [].slice.call(document.querySelectorAll(".tabs button")).forEach(function(b){
+    b.addEventListener("click", function(){
+      [].slice.call(document.querySelectorAll(".tabs button")).forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+    });
+  });
+  var dots = [].slice.call(document.querySelectorAll(".dots button"));
+  dots.forEach(function(d, i){ d.addEventListener("click", function(){ dots.forEach(function(x){ x.classList.remove("on"); }); d.classList.add("on"); }); });
+  var sw = [].slice.call(document.querySelectorAll(".swatches span"));
+  sw.forEach(function(s){ s.addEventListener("click", function(){ sw.forEach(function(x){ x.classList.remove("on"); }); s.classList.add("on"); }); });
+})();
+</script>
+</body>
+</html>
