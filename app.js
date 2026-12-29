@@ -1,5 +1,5 @@
-var LABELS = {"product_id":"معرف المنتج","name":"الاسم","price":"السعر","unit":"وحدة البيع"};
-var FIELDS = ["product_id","name","price","unit"];
+var LABELS = {"id":"الرقم","name":"المنتج","price":"السعر","unit":"وحدة البيع"};
+var FIELDS = ["name","price","unit"];
 fetch(window.MONGA_DB_URL + "/" + window.MONGA_TABLE)
   .then(function (r) { return r.json(); })
   .then(function (d) {
