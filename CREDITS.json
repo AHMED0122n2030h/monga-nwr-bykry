@@ -6,10 +6,11 @@
   "source": "https://commons.wikimedia.org/wiki/File:AMD_x86-64_Architecture_Programmers_Manuals.jpg"
  },
  "bakery-1.jpg": {
-  "title": "File:Al Habib bakery.png",
-  "creator": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Iainsimpsonstewart&amp;action=edit&amp;redli",
-  "license": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Al_Habib_bakery.png"
+  "title": "Croissants close-up",
+  "creator": "Wikimedia contributor",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cachitos_close-up_(3175160347).jpg",
+  "note": "product macro, no text/logo"
  },
  "company-1.jpg": {
   "title": "File:Cummins, Inc., Headquarters Building in Columbus, Indiana.jpg",
@@ -40,5 +41,19 @@
   "creator": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Max_Beckmann\" class=\"extiw\" title=\"w:en:Max Beckmann\"",
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Beckmann_-_Tiedemann,_0807.jpg"
+ },
+ "bakery-2.jpg": {
+  "title": "Macarons",
+  "creator": "Wikimedia contributor",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Br%C3%BCgge_(B),_Macarons_--_2018_--_8475.jpg",
+  "note": "product macro, no text/logo"
+ },
+ "bakery-3.jpg": {
+  "title": "Doughnuts",
+  "creator": "Wikimedia contributor",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Doughnut.jpg",
+  "note": "product macro, no text/logo"
  }
 }
